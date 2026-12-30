@@ -53,6 +53,21 @@ class PublicSiteTest extends TestCase
         $this->get('/')->assertSee('+977 1-5550000')->assertDontSee('javascript:alert', false);
     }
 
+    public function test_logo_file_replaces_the_built_in_logo(): void
+    {
+        $this->app->usePublicPath($public = sys_get_temp_dir().'/logo-test-'.uniqid());
+        mkdir("$public/images", 0777, true);
+
+        $this->get('/')->assertDontSee('images/logo.png', false);
+
+        file_put_contents("$public/images/logo.png", 'x');
+        $this->get('/')->assertSee('images/logo.png?v=', false);
+
+        unlink("$public/images/logo.png");
+        rmdir("$public/images");
+        rmdir($public);
+    }
+
     private function inquiry(array $changes = []): array
     {
         return array_merge([

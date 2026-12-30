@@ -43,6 +43,10 @@ There is no default password. To create a student, go to Admin → Accounts → 
 
 A success story is shown only when "permission given" and "published" are both on.
 
+## Your logo
+
+Save your logo as **`public/images/logo.png`** (`.svg`, `.webp` or `.jpg` also work). Keep only one of these files. It then appears in the header, footer and admin panel. A wide image with a transparent background, at least 120 pixels high, looks best. Delete the file to return to the built-in logo.
+
 ## Before going live: please confirm
 
 - [ ] Phone, email, address, WhatsApp number (the current ones were taken from the design picture)
@@ -65,7 +69,7 @@ A success story is shown only when "permission given" and "published" are both o
 
 ```bash
 npm install && npm run build   # after changing styles or views
-php artisan test               # 21 tests
+php artisan test               # 22 tests
 ```
 
 | What | Where |

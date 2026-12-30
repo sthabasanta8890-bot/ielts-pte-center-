@@ -11,5 +11,5 @@
         </ul>
         <span class="mt-4 inline-grid size-9 place-items-center rounded-full bg-navy text-white group-hover:bg-brand"><x-ui-icon name="arrow" class="size-4" /></span>
     </div>
-    <img src="{{ asset('images/destinations/'.($type === 'ielts' ? 'united-kingdom' : 'australia').'.svg') }}" alt="" loading="lazy" class="hidden w-2/5 rounded-l-[6rem] object-cover min-[460px]:block">
+    <img src="{{ asset('images/courses/'.$type.'.jpg') }}" alt="" loading="lazy" class="hidden w-2/5 rounded-l-[6rem] object-cover min-[460px]:block">
 </article>

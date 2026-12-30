@@ -28,6 +28,8 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('IELTS PTE Center')
+            ->brandLogo(fn () => app(\App\Support\Site::class)->logo())
+            ->brandLogoHeight('2.5rem')
             ->defaultAvatarProvider(\App\Support\InitialsAvatar::class)
             ->navigationGroups(['Leads', 'Students', 'Practice tests', 'Website content', 'Settings'])
             ->colors([

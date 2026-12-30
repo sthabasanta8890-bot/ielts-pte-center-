@@ -42,6 +42,24 @@ class Site
         return preg_match('#^https?://#i', $value) ? $value : null;
     }
 
+    /**
+     * The logo is a file in the project: put it at public/images/logo.png (or .svg, .webp, .jpg).
+     * Returns null when there is no file, so the built-in logo is shown.
+     */
+    public function logo(): ?string
+    {
+        foreach (['svg', 'png', 'webp', 'jpg'] as $extension) {
+            $file = public_path("images/logo.$extension");
+
+            if (is_file($file)) {
+                // The file time makes browsers fetch a replaced logo straight away.
+                return asset("images/logo.$extension").'?v='.filemtime($file);
+            }
+        }
+
+        return null;
+    }
+
     public function heroImage(): string
     {
         $custom = $this->get('hero_image');
