@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GoogleRatingController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PortalController;
@@ -29,6 +30,8 @@ Route::view('/book-consultation', 'pages.book')->name('book');
 Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
 Route::view('/terms', 'pages.terms')->name('terms');
 Route::view('/thank-you', 'pages.thank-you')->name('thank-you');
+
+Route::get('/google-rating', GoogleRatingController::class)->middleware('throttle:10,1')->name('google-rating');
 
 Route::post('/inquiries', [InquiryController::class, 'store'])->middleware('throttle:6,1')->name('inquiries.store');
 

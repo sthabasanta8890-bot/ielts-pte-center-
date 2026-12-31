@@ -3,7 +3,15 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-ivory: #f7f3ea;
+    --color-cream: #fffdf9;
+    --color-ink: #0d234b;
+    --color-royal: #245a9c;
+    --color-gold: #e9b949;
+    --shadow-premium: 0 2px 4px rgb(13 35 75 / 0.08), 0 14px 30px -8px rgb(13 35 75 / 0.22);
+    --shadow-lift: 0 4px 8px rgb(13 35 75 / 0.1), 0 24px 42px -10px rgb(13 35 75 / 0.32);
     --font-script: 'Caveat', cursive;
     --color-navy: #0a1f47;
     --color-navy-700: #143066;
@@ -18,7 +26,8 @@
 @layer base {
     html { scroll-behavior: smooth; }
     body { @apply bg-white text-slate-600 antialiased; }
-    h1, h2, h3, h4 { @apply font-extrabold text-navy; }
+    h1, h2, h3, h4 { @apply font-display font-extrabold text-navy; }
+    nav, button, .btn-primary, .btn-light, .btn-outline, .btn-gold { font-family: var(--font-display); }
     button, summary { cursor: pointer; }
     :focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
     [x-cloak] { display: none !important; }
@@ -26,6 +35,15 @@
 }
 
 @layer components {
+    .home-wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
+    .btn-gold { @apply btn bg-gold text-ink shadow-premium hover:bg-[#f2c861]; }
+    .btn-ink { @apply btn bg-ink text-white shadow-premium hover:bg-royal; }
+    .btn-cream { @apply btn border border-gold/50 bg-cream text-ink shadow-premium hover:border-gold; }
+    .premium { @apply rounded-2xl border border-[#eadfc6] bg-cream shadow-premium; }
+    .lift { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift motion-reduce:transform-none; }
+    .kicker { @apply flex items-center gap-3 font-display text-xs font-extrabold uppercase tracking-[0.12em] text-ink; }
+    .kicker::after { content: ''; @apply h-0.5 w-9 bg-gold; }
+    .home-h2 { @apply mt-2 text-[1.75rem] leading-[1.12] tracking-tight text-ink sm:text-3xl; }
     .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
     .btn-primary { @apply btn bg-navy text-white hover:bg-brand; }
     .btn-light { @apply btn bg-white text-navy hover:bg-mist; }

@@ -11,32 +11,35 @@
         ['Contact', route('contact'), request()->routeIs('contact'), []],
     ];
 @endphp
-<div class="bg-navy text-white">
+<div class="bg-ink text-white">
     <div class="wrap flex items-center justify-between gap-3 py-1.5 text-xs">
         <div class="flex min-w-0 items-center gap-5">
-            <span class="hidden items-center gap-1.5 sm:flex"><x-ui-icon name="pin" class="size-3.5" />{{ $site->get('address') }}</span>
-            <a href="{{ $site->telLink() }}" class="flex items-center gap-1.5 py-1"><x-ui-icon name="phone" class="size-3.5" />{{ $site->get('phone') }}</a>
+            <span class="hidden items-center gap-1.5 md:flex"><x-ui-icon name="pin" class="size-3.5 text-gold" />{{ $site->get('address') }}</span>
+            <a href="{{ $site->telLink() }}" class="flex items-center gap-1.5 py-1 whitespace-nowrap"><x-ui-icon name="phone" class="size-3.5 text-gold" />{{ $site->get('phone') }}</a>
+            @if ($site->get('email'))
+                <a href="mailto:{{ $site->get('email') }}" class="flex min-w-0 items-center gap-1.5 py-1" aria-label="Email {{ $site->get('email') }}"><x-ui-icon name="mail" class="size-3.5 text-gold max-sm:size-5" /><span class="truncate max-sm:hidden">{{ $site->get('email') }}</span></a>
+            @endif
         </div>
-        <div class="flex items-center gap-4">
+        <div class="flex shrink-0 items-center gap-4">
             @auth
                 <a href="{{ auth()->user()->isStaff() ? url('/admin') : route('portal') }}" class="py-1 font-semibold">{{ auth()->user()->isStaff() ? 'Staff panel' : 'My portal' }}</a>
             @else
                 <a href="{{ route('login') }}" class="py-1 font-semibold">Student login</a>
             @endauth
-            <x-socials class="hidden sm:flex" />
+            <x-socials class="hidden lg:flex" />
         </div>
     </div>
 </div>
 
-<header class="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
+<header class="sticky top-0 z-40 border-b border-[#eadfc6] bg-cream/95 shadow-sm backdrop-blur" x-data="{ open: false }" @keydown.escape.window="open = false">
     <div class="wrap flex h-18 items-center justify-between gap-4">
         <x-logo />
 
         <nav aria-label="Main" class="hidden xl:block">
-            <ul class="flex items-center gap-6 text-sm font-semibold text-navy">
+            <ul class="flex items-center gap-6 text-sm font-bold text-ink">
                 @foreach ($menu as [$label, $url, $active, $children])
                     <li class="group relative">
-                        <a href="{{ $url }}" @if($active) aria-current="page" @endif class="flex items-center gap-1 border-b-2 py-6 whitespace-nowrap {{ $active ? 'border-brand text-brand' : 'border-transparent hover:text-brand' }}">
+                        <a href="{{ $url }}" @if($active) aria-current="page" @endif class="flex items-center gap-1 border-b-2 py-6 whitespace-nowrap {{ $active ? 'border-royal text-royal' : 'border-transparent hover:border-gold hover:text-royal' }}">
                             {{ $label }} @if($children)<x-ui-icon name="chevron" class="size-3.5" />@endif
                         </a>
                         @if ($children)
@@ -52,7 +55,7 @@
         </nav>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('book') }}" class="btn-primary hidden sm:inline-flex">Book Consultation <x-ui-icon name="arrow" class="size-4" /></a>
+            <a href="{{ route('book') }}" class="btn-gold hidden sm:inline-flex">Book Consultation <x-ui-icon name="arrow" class="size-4" /></a>
             <button type="button" class="grid size-11 place-items-center rounded-lg text-navy xl:hidden" @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-menu" aria-label="Menu">
                 <span x-show="!open"><x-ui-icon name="menu" class="size-7" /></span>
                 <span x-show="open" x-cloak><x-ui-icon name="close" class="size-7" /></span>
@@ -79,7 +82,7 @@
                     @endif
                 </li>
             @endforeach
-            <li class="py-3"><a href="{{ route('book') }}" class="btn-primary w-full">Book Consultation</a></li>
+            <li class="py-3"><a href="{{ route('book') }}" class="btn-gold w-full">Book Consultation</a></li>
         </ul>
     </nav>
 </header>

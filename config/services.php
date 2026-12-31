@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    // Live Google rating on the home page. Set these in the .env file.
+    'google_places' => [
+        'key' => env('GOOGLE_PLACES_API_KEY'),
+        'place_id' => env('GOOGLE_PLACE_ID'),
+        'daily_limit' => env('GOOGLE_PLACES_DAILY_LIMIT', 30),
+    ],
+
 ];

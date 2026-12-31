@@ -1,4 +1,5 @@
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/dm-sans';
 import '@fontsource/caveat/latin-600.css';
 import Alpine from 'alpinejs';
 
@@ -33,6 +34,29 @@ Alpine.data('testTimer', (seconds, saveUrl, token) => ({
             this.status = res.ok ? 'Saved' : 'Not saved';
         } catch {
             this.status = 'Not saved - check your connection';
+        }
+    },
+}));
+
+/** Live Google rating. Stays empty if it is not set up or Google cannot be reached. */
+Alpine.data('googleRating', (url) => ({
+    rating: null,
+    count: 0,
+    link: null,
+    async init() {
+        if (!url) {
+            return;
+        }
+        try {
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            const data = res.ok ? await res.json() : {};
+            if (data.rating) {
+                this.rating = data.rating;
+                this.count = data.count;
+                this.link = data.url;
+            }
+        } catch {
+            // Keep the normal text.
         }
     },
 }));
