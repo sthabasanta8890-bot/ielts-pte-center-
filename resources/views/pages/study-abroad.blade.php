@@ -8,10 +8,11 @@
 @endphp
 
 <x-layouts.app title="Study Abroad" description="Study abroad counseling for {{ $destinations->pluck('name')->join(', ', ' and ') }}.">
-    <div class="overflow-x-clip">
+    <div class="relative overflow-x-clip" style="isolation: isolate">
+        {{-- World map behind the whole page. Raise or lower "opacity" to make it stronger or fainter. --}}
+        <div class="pointer-events-none absolute" aria-hidden="true" style="top: 0; right: 0; bottom: 0; left: 0; z-index: -1; opacity: 0.09; background: url('{{ asset('images/world-map.png') }}') center 1rem / max(100%, 900px) auto no-repeat"></div>
 
         <section class="home-wrap relative pt-12 pb-4 sm:pt-16">
-            <img src="{{ asset('images/world-dots.svg') }}" alt="" class="pointer-events-none absolute top-2 right-0 hidden w-[34rem] opacity-40 md:block">
             <div class="relative">
                 <p class="flex items-center gap-2 font-display text-xs font-extrabold tracking-[0.14em] text-[#a9771a] uppercase"><span class="h-0.5 w-5 bg-gold"></span>Consultancy</p>
                 <h1 class="mt-3 text-4xl tracking-tight text-ink sm:text-5xl">Study Abroad</h1>
