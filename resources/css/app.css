@@ -12,6 +12,7 @@
     --color-gold: #e9b949;
     --shadow-premium: 0 2px 4px rgb(13 35 75 / 0.08), 0 14px 30px -8px rgb(13 35 75 / 0.22);
     --shadow-lift: 0 4px 8px rgb(13 35 75 / 0.1), 0 24px 42px -10px rgb(13 35 75 / 0.32);
+    --shadow-float: 0 2px 6px rgb(13 35 75 / 0.08), 0 22px 40px -14px rgb(13 35 75 / 0.35);
     --font-script: 'Caveat', cursive;
     --color-navy: #0a1f47;
     --color-navy-700: #143066;
@@ -25,7 +26,7 @@
 
 @layer base {
     html { scroll-behavior: smooth; }
-    body { @apply bg-white text-slate-600 antialiased; }
+    body { @apply bg-ivory text-slate-600 antialiased; }
     h1, h2, h3, h4 { @apply font-display font-extrabold text-navy; }
     nav, button, .btn-primary, .btn-light, .btn-outline, .btn-gold { font-family: var(--font-display); }
     button, summary { cursor: pointer; }
@@ -62,4 +63,21 @@
     .prose-site ol { @apply my-3 list-decimal pl-6; }
     .prose-site li { @apply my-1; }
     .prose-site a { @apply text-brand underline; }
+}
+
+/* Floating cards with a springy (elastic) feel. Switched off for visitors who ask for less motion. */
+@layer components {
+    .floaty { animation: pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay, 0ms) backwards, floaty 6s ease-in-out calc(var(--delay, 0ms) + 0.8s) infinite; }
+    .floaty:hover, .floaty:focus-within { animation-play-state: paused; }
+    .elastic { transition: transform 0.6s cubic-bezier(0.34, 1.8, 0.64, 1), box-shadow 0.3s, border-color 0.3s; }
+    .elastic:hover { transform: translateY(-10px) scale(1.025); box-shadow: var(--shadow-lift); }
+    .elastic:active { transform: scale(0.97); }
+}
+
+@keyframes floaty { 50% { translate: 0 -7px; } }
+@keyframes pop { from { opacity: 0; scale: 0.9; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .floaty { animation: none; }
+    .elastic, .elastic:hover, .elastic:active { transition: none; transform: none; }
 }

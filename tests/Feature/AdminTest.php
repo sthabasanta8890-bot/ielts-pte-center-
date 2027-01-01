@@ -128,6 +128,37 @@ class AdminTest extends TestCase
         Livewire::test(SiteSettings::class)->fillForm(['facebook' => 'javascript:alert(1)'])->call('save')->assertHasFormErrors(['facebook']);
     }
 
+    public function test_google_reviews_can_be_typed_in_the_panel(): void
+    {
+        $this->actingAs($this->userWithRole('admin'));
+
+        Livewire::test(SiteSettings::class)->fillForm(['google_rating' => 6, 'google_review_count' => 10])->call('save')->assertHasFormErrors(['google_rating']);
+        Livewire::test(SiteSettings::class)->fillForm(['google_rating' => 4.9, 'google_review_count' => null])->call('save')->assertHasFormErrors(['google_review_count']);
+        Livewire::test(SiteSettings::class)->fillForm(['google_rating' => 4.9, 'google_review_count' => 543])->call('save')->assertHasNoFormErrors();
+
+        app(\App\Support\Site::class)->forget();
+        $this->get('/')->assertSee('rating: 4.9, count: 543', false);
+    }
+
+    public function test_about_page_is_managed_in_the_panel(): void
+    {
+        Storage::fake('public');
+        $this->actingAs($this->userWithRole('admin'));
+
+        $this->get('/about')->assertSee('Faculty name')->assertSee('5000+');
+
+        Livewire::test(\App\Filament\Pages\AboutPage::class)
+            ->fillForm(['about_photo_1' => \Illuminate\Http\UploadedFile::fake()->image('one.jpg'), 'about_logos' => [\Illuminate\Http\UploadedFile::fake()->image('logo.png')]])
+            ->call('save')->assertHasNoFormErrors();
+        \App\Models\TeamMember::create(['name' => 'Sample Person', 'position' => 'Sample Role', 'is_published' => true]);
+
+        app(\App\Support\Site::class)->forget();
+        $this->get('/about')->assertSee('/storage/about/')->assertSee('Partner logo')->assertSee('Sample Person')->assertSee('Sample Role')->assertDontSee('Faculty name');
+
+        Livewire::test(\App\Filament\Pages\AboutPage::class)->call('save')->assertHasNoFormErrors();
+        $this->assertCount(1, json_decode(\App\Models\Setting::where('key', 'about_logos')->value('value'), true));
+    }
+
     public function test_make_admin_command(): void
     {
         $this->artisan('app:make-admin', ['--name' => 'Boss', '--email' => 'boss@example.com', '--password' => 'short'])->assertFailed();

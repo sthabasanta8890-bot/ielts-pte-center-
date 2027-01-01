@@ -41,6 +41,11 @@ class TeamMemberResource extends Resource
             FileUpload::make('photo')->image()->disk('public')->directory('team')->visibility('public')->maxSize(3072)->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp']),
             TextInput::make('sort')->label('Display order')->numeric()->integer()->minValue(0)->default(0)->required(),
             Textarea::make('bio')->maxLength(600)->rows(3)->columnSpanFull(),
+            ...array_map(
+                fn (string $field, string $label) => TextInput::make($field)->label($label)->url()->startsWith(['https://', 'http://'])->maxLength(300),
+                ['linkedin', 'facebook', 'instagram'],
+                ['LinkedIn link', 'Facebook link', 'Instagram link'],
+            ),
             Toggle::make('is_published')->label('Published'),
         ]);
     }

@@ -14,7 +14,7 @@ class Site
     {
         $this->values ??= Setting::query()->pluck('value', 'key')->map(fn ($v) => (string) $v)->all();
 
-        return $this->values[$key] ?? (string) config("site.defaults.$key", '');
+        return $this->values[$key] ?? (string) config("site.defaults.$key", config("about.$key", ''));
     }
 
     public function forget(): void
