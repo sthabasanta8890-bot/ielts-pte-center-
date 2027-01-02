@@ -77,9 +77,10 @@
 
         {{-- Story --}}
         <section class="home-wrap grid items-center gap-8 py-12 lg:grid-cols-[1fr_1fr]">
-            <div class="rounded-3xl rounded-bl-[3rem] rounded-tr-[3rem] border-t-4 border-r-4 border-gold shadow-lift">
+            {{-- With a photo, the frame takes the photo's own shape, so nothing is cut off. --}}
+            <div class="rounded-3xl rounded-bl-[3rem] rounded-tr-[3rem] border-t-4 border-r-4 border-gold shadow-lift" @if ($text('story_photo')) style="width: fit-content; max-width: 100%; justify-self: center" @endif>
                 @if ($text('story_photo'))
-                    <img src="{{ $image($text('story_photo')) }}" alt="Our team at {{ $site->get('name') }}" loading="lazy" class="aspect-[16/10] w-full rounded-[inherit] object-cover">
+                    <img src="{{ $image($text('story_photo')) }}" alt="Our team at {{ $site->get('name') }}" loading="lazy" class="rounded-[inherit]" style="display: block; width: auto; height: auto; max-width: 100%; max-height: 40rem">
                 @else
                     <span class="grid aspect-[16/10] w-full place-items-center rounded-[inherit] bg-gradient-to-br from-ink to-royal text-gold"><x-ui-icon name="building" class="size-16" /></span>
                 @endif
