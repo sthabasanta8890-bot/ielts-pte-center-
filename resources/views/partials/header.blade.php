@@ -14,18 +14,23 @@
 <div class="bg-ink text-white">
     <div class="wrap flex items-center justify-between gap-3 py-1.5 text-xs">
         <div class="flex min-w-0 items-center gap-5">
-            <span class="hidden items-center gap-1.5 md:flex"><x-ui-icon name="pin" class="size-3.5 text-gold" />{{ $site->get('address') }}</span>
+            <a href="{{ $site->url('map_url') ?? 'https://www.google.com/maps/search/?api=1&query='.urlencode($site->get('name').', '.$site->get('map_query')) }}" target="_blank" rel="noopener" class="hidden items-center gap-1.5 py-1 hover:underline md:flex"><x-ui-icon name="pin" class="size-3.5 text-gold" />{{ $site->get('address') }}</a>
             <a href="{{ $site->telLink() }}" class="flex items-center gap-1.5 py-1 whitespace-nowrap"><x-ui-icon name="phone" class="size-3.5 text-gold" />{{ $site->get('phone') }}</a>
             @if ($site->get('email'))
                 <a href="mailto:{{ $site->get('email') }}" class="flex min-w-0 items-center gap-1.5 py-1" aria-label="Email {{ $site->get('email') }}"><x-ui-icon name="mail" class="size-3.5 text-gold max-sm:size-5" /><span class="truncate max-sm:hidden">{{ $site->get('email') }}</span></a>
             @endif
         </div>
         <div class="flex shrink-0 items-center gap-4">
-            @auth
-                <a href="{{ auth()->user()->isStaff() ? url('/admin') : route('portal') }}" class="py-1 font-semibold">{{ auth()->user()->isStaff() ? 'Staff panel' : 'My portal' }}</a>
+            {{-- Students only. Staff open the admin panel by typing /admin in the browser. --}}
+            @if (auth()->user()?->role === 'student')
+                <a href="{{ route('portal') }}" class="py-1 font-semibold">My portal</a>
             @else
-                <a href="{{ route('login') }}" class="py-1 font-semibold">Student login</a>
-            @endauth
+                <span class="flex items-center gap-2 font-semibold whitespace-nowrap">
+                    <a href="{{ route('login') }}" class="py-1">Sign in</a>
+                    <span class="text-white/40" aria-hidden="true">|</span>
+                    <a href="{{ route('register') }}" class="py-1 text-gold">Sign up</a>
+                </span>
+            @endif
             <x-socials class="hidden lg:flex" />
         </div>
     </div>

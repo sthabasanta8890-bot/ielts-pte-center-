@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\GoogleRatingController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PageController;
@@ -35,12 +36,19 @@ Route::get('/google-rating', GoogleRatingController::class)->middleware('throttl
 
 Route::post('/inquiries', [InquiryController::class, 'store'])->middleware('throttle:6,1')->name('inquiries.store');
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'show'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
-});
+// No "guest" middleware: someone signed in to the admin panel can still open these pages.
+Route::get('/login', [AuthController::class, 'show'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+
+Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->middleware('throttle:20,1')->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->middleware('throttle:20,1')->name('google.callback');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/phone', [GoogleAuthController::class, 'phone'])->name('phone');
+    Route::post('/phone', [GoogleAuthController::class, 'savePhone']);
+
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::controller(PortalController::class)->prefix('portal')->group(function () {

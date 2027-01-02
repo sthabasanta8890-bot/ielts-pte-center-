@@ -35,6 +35,12 @@ return [
         ],
     ],
 
+    // "Continue with Google" for students. Set these in the .env file.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+    ],
+
     // Live Google rating on the home page. Set these in the .env file.
     'google_places' => [
         'key' => env('GOOGLE_PLACES_API_KEY'),

@@ -55,6 +55,7 @@ class SiteSettings extends Page implements HasSchemas
                 TextInput::make('hours')->label('Opening hours')->maxLength(100),
                 TextInput::make('whatsapp')->label('WhatsApp number with country code, digits only')->regex('/^\d{8,15}$/'),
                 TextInput::make('map_query')->label('Map search text')->required()->maxLength(150),
+                $link('map_url', 'Google Maps link (opens when the address is clicked)'),
             ]),
             Section::make('Links')->columns(2)->schema([
                 $link('facebook', 'Facebook'), $link('youtube', 'YouTube'), $link('instagram', 'Instagram'), $link('linkedin', 'LinkedIn'), $link('video_url', 'Intro video'),

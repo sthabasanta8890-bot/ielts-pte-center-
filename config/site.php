@@ -11,6 +11,8 @@ return [
         'hours' => '',
         'whatsapp' => '9779801117388',
         'map_query' => 'Gangabu, Kathmandu, Nepal',
+        // Opened when a visitor clicks the address.
+        'map_url' => 'https://maps.google.com/?cid=3147952279896546773',
         'facebook' => '',
         'youtube' => '',
         'instagram' => '',

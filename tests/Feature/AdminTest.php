@@ -159,6 +159,50 @@ class AdminTest extends TestCase
         $this->assertCount(1, json_decode(\App\Models\Setting::where('key', 'about_logos')->value('value'), true));
     }
 
+    public function test_success_story_scores_are_shown_on_the_card(): void
+    {
+        $this->actingAs($this->userWithRole('admin'));
+        $story = ['name' => 'Sample Student', 'quote' => 'Sample quote', 'has_consent' => true, 'is_published' => true, 'destination' => 'Sampleland', 'detail' => 'Sample Visa'];
+
+        Livewire::test(R\TestimonialResource\Pages\CreateTestimonial::class)->fillForm($story + ['test_type' => 'IELTS', 'overall' => 12])->call('create')->assertHasFormErrors(['overall']);
+        Livewire::test(R\TestimonialResource\Pages\CreateTestimonial::class)->fillForm($story + ['overall' => 7.5])->call('create')->assertHasFormErrors(['test_type']);
+        Livewire::test(R\TestimonialResource\Pages\CreateTestimonial::class)->fillForm($story + ['test_type' => 'PTE', 'overall' => 72, 'listening' => 80])->call('create')->assertHasNoFormErrors();
+
+        $this->get('/success-stories')->assertSee('Sample Student')->assertSee('PTE Overall: 72')->assertSee('Sampleland')->assertSee('Listening')->assertDontSee('Writing:');
+    }
+
+    public function test_visa_and_score_are_each_optional_on_a_success_story(): void
+    {
+        $this->actingAs($this->userWithRole('admin'));
+        $base = ['quote' => 'Q', 'has_consent' => true, 'is_published' => true];
+
+        Livewire::test(R\TestimonialResource\Pages\CreateTestimonial::class)->fillForm($base + ['name' => 'Visa Only', 'detail' => 'Sample Visa'])->call('create')->assertHasNoFormErrors();
+        $this->get('/success-stories')->assertSee('Sample Visa')->assertDontSee('Overall')->assertDontSee('Listening:');
+
+        Models\Testimonial::query()->delete();
+        Livewire::test(R\TestimonialResource\Pages\CreateTestimonial::class)->fillForm($base + ['name' => 'Score Only', 'test_type' => 'IELTS', 'overall' => 7])->call('create')->assertHasNoFormErrors();
+        $this->get('/success-stories')->assertSee('IELTS Overall: 7')->assertDontSee('Sample Visa')->assertDontSee('Destination:');
+    }
+
+    public function test_admin_can_see_and_download_student_contacts(): void
+    {
+        $this->actingAs($this->userWithRole('admin'));
+        $student = Models\User::factory()->create(['name' => '=HYPERLINK("x")', 'email' => 'contact@example.com', 'phone' => '+977 9801234567', 'role' => 'student']);
+
+        $page = Livewire::test(R\StudentResource\Pages\ListStudents::class)->assertSee('contact@example.com')->assertDontSee(auth()->user()->email)->assertSee('+977 9801234567')->callAction('downloadStudents')->assertFileDownloaded('students-'.now()->format('Y-m-d').'.csv');
+        $csv = base64_decode(data_get($page->effects, 'download.content'));
+
+        $this->assertStringContainsString("'=HYPERLINK", $csv);
+        $this->assertStringContainsString('+977 9801234567', $csv);
+        $this->assertStringNotContainsString(auth()->user()->email, $csv);
+    }
+
+    public function test_students_list_is_limited_to_admins_and_counselors(): void
+    {
+        $this->actingAs($this->userWithRole('counselor'))->get('/admin/students')->assertOk()->assertDontSee('Download students');
+        $this->actingAs($this->userWithRole('teacher'))->get('/admin/students')->assertForbidden();
+    }
+
     public function test_make_admin_command(): void
     {
         $this->artisan('app:make-admin', ['--name' => 'Boss', '--email' => 'boss@example.com', '--password' => 'short'])->assertFailed();

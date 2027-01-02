@@ -1,6 +1,7 @@
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/dm-sans';
 import '@fontsource/caveat/latin-600.css';
+import '@fontsource-variable/playfair-display';
 import Alpine from 'alpinejs';
 
 /** Practice-test timer with background saving. The server enforces the real deadline. */

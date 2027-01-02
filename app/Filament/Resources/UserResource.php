@@ -59,10 +59,13 @@ class UserResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
-                TextColumn::make('email')->searchable(),
+                TextColumn::make('email')->searchable()->copyable(),
+                TextColumn::make('phone')->searchable()->copyable()->placeholder('—'),
                 TextColumn::make('role')->badge()->formatStateUsing(fn (string $state) => User::ROLES[$state] ?? $state),
                 IconColumn::make('is_active')->label('Active')->boolean(),
+                TextColumn::make('created_at')->label('Signed up')->dateTime('d M Y, g:i A')->sortable(),
             ])
+            ->defaultSort('created_at', 'desc')
             ->filters([SelectFilter::make('role')->options(User::ROLES)])
             ->recordActions([EditAction::make()]);
     }

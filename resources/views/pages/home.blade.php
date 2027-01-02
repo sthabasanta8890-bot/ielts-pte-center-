@@ -134,7 +134,6 @@
                     @foreach ($posts as $post)
                         <article class="premium lift group relative flex overflow-hidden" style="isolation: isolate">
                             <div class="min-w-0 flex-1 p-4" style="padding-right: 36%">
-                                <p class="flex items-center gap-1.5 text-xs"><x-ui-icon name="clock" class="size-3.5 text-royal" />{{ $post->published_at?->format('j M Y') }}</p>
                                 <h3 class="mt-2 text-base leading-snug text-ink"><a href="{{ route('post', $post) }}" class="after:absolute after:inset-0">{{ $post->title }}</a></h3>
                                 <p class="mt-1 text-sm">{{ $post->excerpt }}</p>
                                 <span class="mt-3 flex items-center gap-1 font-display text-sm font-bold text-royal">Read more <x-ui-icon name="arrow" class="size-4 transition group-hover:translate-x-1" /></span>

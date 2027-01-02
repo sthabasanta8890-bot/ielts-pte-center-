@@ -1,6 +1,9 @@
 @props(['name'])
 @php
     $paths = [
+        'home' => '<path d="M3 11.500L12 4l9 7.500M5.500 10v10h13V10M10 20v-5h4v5"/>',
+        'up' => '<path d="M12 19V5M6 11l6-6 6 6"/>',
+        'link' => '<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>',
         'target' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
         'eye' => '<path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
         'calendar' => '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>',
