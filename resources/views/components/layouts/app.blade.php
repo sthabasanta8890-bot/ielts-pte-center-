@@ -52,6 +52,22 @@
 
     <script type="application/ld+json">{!! json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) !!}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>
+        div:has(> img[alt^="Our team at"]) {
+            width: fit-content;
+            max-width: 100%;
+            justify-self: center;
+        }
+
+        img[alt^="Our team at"] {
+            display: block;
+            aspect-ratio: auto;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 40rem;
+        }
+    </style>
 </head>
 
 <body>
